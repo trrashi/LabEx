@@ -1,0 +1,69 @@
+1.open docker desktop
+2.create a new folder
+3.create a file in it and name it as main.tf
+4.open that file and code . at the top
+5. paste the main.tf code  and save it
+6.then open the terminal and run commands
+
+
+
+
+
+
+
+
+
+
+main.tf 
+
+
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+
+//docker desktop should be running
+//Commands to be run in the terminal
+1. terraform init
+2. terraform fmt
+3. terraform validate
+4. terraform plan
+5. terraform apply
+type yes
+//run localhost in docker
+
+http://localhost:8090 or 8091
+in chrome
+
+
+6. terraform plan    \--- no changes in output
+7. terraform apply
+8. terraform state list
+9. terraform show
+10. terraform destroy
+type yes 
