@@ -1,0 +1,198 @@
+KUBERNETES:
+
+1.open docker desktop
+2.go to Kubernetes
+3.cluster
+4.it should be active
+5. create a folder on desktop and name it anything
+6. type code . on top(in path)
+7. in vscode open your folder
+8. create 3 files in it
+9. Dockerfile
+10.service.yml
+11.deployment.yml
+12.index.html
+13.paste codes,save and open terminal
+
+
+codes:
+
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 24px; }
+    label { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    #result.success { background: #dcfce7; color: #166534; }
+    #result.error   { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <h1>Login</h1>
+
+  <!-- FIND: the robot locates these by their id -->
+  <label for="username">Username</label>
+  <input id="username" type="text" placeholder="Enter username" />
+
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Enter password" />
+
+  <!-- ACT: the robot clicks this -->
+  <button id="login">Login</button>
+
+  <!-- CHECK: the robot reads this -->
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('login').addEventListener('click', function () {
+      var username = document.getElementById('username').value;
+      var password = document.getElementById('password').value;
+      var result   = document.getElementById('result');
+
+      result.style.display = 'block';
+
+      if (username === 'student' && password === 'Password123') {
+        result.textContent  = 'Welcome, student!';
+        result.className    = 'success';
+      } else if (username === '') {
+        result.textContent  = 'Your username is invalid!';
+        result.className    = 'error';
+      } else if (password === '') {
+        result.textContent  = 'Your password is invalid!';
+        result.className    = 'error';
+      } else {
+        result.textContent  = 'Invalid credentials.';
+        result.className    = 'error';
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+service.yml
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kd
+
+spec:
+  type: NodePort
+
+  selector:
+    app: kd
+
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30089
+
+
+deployment.yml
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kd
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: kd
+
+  template:
+    metadata:
+      labels:
+        app: kd
+
+    spec:
+      containers:
+        - name: kd
+          image: kd
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+
+
+Dockerfile:
+
+FROM tomcat:latest
+COPY index.html /usr/local/tomcat/webapps/ROOT/
+(OR)
+
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+
+
+
+in terminal:
+1. docker build -t <imagename> .  (kd)
+2. docker run -d --name <containername> -p 9092:80 <imagename>  (lab5) (rashi)
+3. kubectl apply -f deployment.yml
+4. kubectl get deployments
+5. kubectl get pods
+6. kubectl apply -f service.yml
+kubectl get deployments
+kubectl get services
+kubectl get pods
+
+7. kubectl scale deployment <imagename> --replicas=5  (kd)
+8. kubectl get pods
+9. kubectl scale deployment <imagename> --replicas=2   (kd)
+10. kubectl get pods
+11. kubectl delete pod <imagename_OF_newly_created_pods> copy paste the id which u get in get pods
+12. kubectl get pods
+13. kubectl get endpoints <imagename>  (kd)
+14. kubectl describe service <imagename> (kd)
+
+
+open browser and run
+
+http://localhost:30089 OR 8082
+
+username: student
+password: Password123
