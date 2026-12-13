@@ -1,0 +1,133 @@
+7-WEBHOOK PIPELNE
+
+1.OPEN JENKINS
+2.LOGIN
+3.OPEN GITHUB
+4.NEW REPOSITORY-NAME IT-CREATE REPO
+5.CREATE NEW FILEs
+
+App.java
+Jenkinsfile
+ApptTest.java
+
+paste codes and commit changes
+
+
+6.Open Jenkins
+new item->name it
+select pipeline->press ok
+triggers
+select Github hook trigger for git scm pulling
+in pipeline -- definition -- pipeline script from scm
+
+iN SCM -- GIT
+paste repo URL 
+
+scroll 
+change master to main
+save
+
+go to google
+pinggy.io
+copy command
+go to command prompt
+paste
+password-yes
+copy link(any)
+go to GitHub
+settings
+webhook
+add webhook
+paste link in payload and add /github-webhook/
+content type -- application js
+add webhook
+
+
+open Jenkins
+build now
+
+codes:
+
+Jenkinsfile
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Java application'
+                bat 'javac App.java AppTest.java'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing automated tests'
+                bat 'java -cp . AppTest'
+            }
+        }
+
+        stage('Run Application') {
+            steps {
+                echo 'Running Java application'
+               bat 'java -cp . App'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'CI Pipeline failed'
+        }
+    }
+}
+
+
+App.java
+
+
+public class App {
+
+    public static void main(String[] args) {
+
+        System.out.println("Java Application Running Successfully");
+
+    }
+}
+
+AppTest.java
+
+
+public class AppTest {
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 20;
+
+        int sum = a + b;
+
+        System.out.println("Testing Java Application");
+        System.out.println("Value of a: " + a);
+        System.out.println("Value of b: " + b);
+        System.out.println("Calculated sum: " + sum);
+
+        if (sum == 30) {
+            System.out.println("Test Passed");
+        } else {
+            throw new RuntimeException("Test Failed");
+        }
+    }
+}
