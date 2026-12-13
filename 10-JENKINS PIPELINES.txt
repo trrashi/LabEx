@@ -1,0 +1,83 @@
+10-JENKINS PIPELINES
+1.OPEN GITHUB
+2.CREATE A NEW REPOSITORY-NAME IT ANYTHING(PIPELINE)
+3. INSIDE THAT REPOSITORY CREATE 3 FILES  (add file-> create file)
+Jenkinsfile
+app.py
+dockerfile
+paste codes and commit changes
+
+4.open jenkins-username is admin,password same or open file explorer,local disk->program data->jenkins->secrets->initial admin password->copy paste
+5. new item
+6. name it smtg
+7. select pipeline ->okay
+8.pipeline script- select pipeline script from scm
+9. in SCM-choose git
+10.paste repository URL
+11. Branch specifier-*/main
+12. go to command prompt
+13. python -- version
+14. where python
+15. copy the one which has bin in it
+16.
+ paste in stage 2 of Jenkinsfile(put // in between all words)
+17.commit changes
+18. go to Jenkins app
+19.build now->success
+
+ 
+
+
+Jenkinsfile:
+
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
+
+    stages {
+        stage('1. Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('2. Application Build & Test') {
+            steps {
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
+            }
+        }
+
+        stage('3. Build & Tag Docker Image') {
+            steps {
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+            }
+        }
+
+        stage('4. Push Image to Registry') {
+            steps {
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+    }
+
+dockerfile:
+
+FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+
+
+app.py
+
+print("shivani T J")
