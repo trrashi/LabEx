@@ -1,0 +1,27 @@
+8-POSTMAN
+Static Code Analysis and Quality Gate Integration with SonarQube
+
+
+POSTMAN
+1. Open Docker.
+2. Open Command Prompt.
+3. Copy and paste the pull command-1.
+4. Command 2 → Image displays.
+5. Step 2 → Command 1
+6. Step 2 → Command 2
+7. docker ps
+8. Open Chrome and run https://localhost:4000/posts- data will be displayed
+9. Open Postman → Login.
+10. Select POST (same URL)
+11. Body → Raw → JSON.
+12. Paste the POST body code 
+13. Go to Scripts → Tests-> paste code
+14. Click Send.
+15. Select GET.
+16. Just change Scripts → Tests (copy and paste).
+17. GET → URL → Add /2 
+19. Scripts → Paste the tests code.
+20. Click Send
+21. PUT → URL same → Paste Body code → Scripts → Paste Tests code → Send.
+22. Next → DELETE → Same URL → Change Scripts code → Send
+23. Step 6 →GET -->same URL -->change scripts--> 404 Not Found.
