@@ -1,0 +1,439 @@
+	DevOps Lab Viva Questions and Answers
+Based on your six lab experiments, I have selected 60 high-probability viva questions (10 per experiment), starting from the absolute basics and covering the aim, purpose, tools, working principles and important concepts.
+
+The answers are kept short, simple and suitable for explaining orally to your examiner. No line-by-line code explanation is included.
+Experiment 4: Terraform
+Infrastructure Automation using Terraform and Docker
+
+Based on your experiment, we are automatically creating and managing an Nginx web server using Terraform. 4-Terraform.txt
+
+
+1. What is Terraform?
+
+Terraform is an open-source Infrastructure as Code (IaC) tool developed by HashiCorp. It helps us create, manage and delete infrastructure automatically using configuration files.
+
+2. What is Infrastructure as Code (IaC)?
+
+Infrastructure as Code is a method of managing infrastructure such as servers, networks and containers using configuration files instead of setting them up manually.
+
+3. What is the aim of this experiment?
+
+The aim is to automate the creation, management and deletion of a Docker container running an Nginx web server using Terraform.
+
+4. What is Docker? What is the difference between an image and a container?
+
+Docker is a platform used to package and run applications in isolated environments. An image is a template containing application files and dependencies, whereas a container is a running instance of that image.
+
+5. What is a Terraform provider?
+
+A provider is a plugin that allows Terraform to communicate with external platforms. In this experiment, the Docker provider allows Terraform to manage Docker images and containers.
+
+6. What is a Terraform resource and what is main.tf?
+
+A resource represents an infrastructure component, such as a Docker image or container. The main.tf file contains the infrastructure configuration written in HCL (HashiCorp Configuration Language).
+
+7. What is Nginx, and why are we using it?
+
+Nginx is a web server used to serve web pages. We use it to demonstrate that Terraform can automatically create a working web server accessible through a browser.
+
+8. What are the important Terraform commands?
+Command	Purpose
+terraform init	Initializes Terraform and downloads providers.
+terraform fmt	Formats configuration files.
+terraform validate	Checks configuration validity.
+terraform plan	Previews infrastructure changes.
+terraform apply	Creates or modifies infrastructure.
+terraform destroy	Deletes managed infrastructure.
+9. What is Terraform state? Why does the second plan show no changes?
+
+Terraform state stores information about the infrastructure it manages. The second plan shows no changes because the existing infrastructure already matches the configuration, demonstrating idempotency.
+
+10. What is port mapping? Why are we using ports 8090 and 80?
+
+Port mapping connects a host computer's port to a container's port. Here, port 8090 on our computer forwards requests to port 80 inside the Nginx container.
+
+Experiment workflow:
+main.tf configuration
+Terraform
+Docker Provider
+Nginx Image & Container
+localhost:8090
+Experiment 5: Kubernetes
+Container Orchestration, Scaling and Self-Healing
+
+In this experiment, we deploy a login webpage using Docker and Kubernetes, scale the application and demonstrate automatic pod replacement. 5-KUBERNETES.txt
+
+
+1. What is Kubernetes?
+
+Kubernetes, also known as K8s, is an open-source container orchestration platform. It automatically deploys, manages, scales and maintains containerized applications.
+
+2. What is the aim of this experiment?
+
+The aim is to deploy a containerized web application using Kubernetes and demonstrate scaling, load balancing and self-healing mechanisms.
+
+3. What is the difference between Docker and Kubernetes?
+
+Docker is used to build and run containers. Kubernetes is used to manage multiple containers and ensure that applications remain available and scalable.
+
+4. What is a Kubernetes cluster, node and pod?
+
+A cluster is a collection of machines managed by Kubernetes. A node is a machine within the cluster, and a pod is the smallest deployable unit containing one or more containers.
+
+5. What is a Deployment in Kubernetes?
+
+A Deployment manages the creation and maintenance of application pods. It ensures that the required number of pod replicas are running continuously.
+
+6. What is a Kubernetes Service? What is NodePort?
+
+A Service provides a stable way to access application pods and distributes traffic among them. NodePort exposes the application through a port on the node, which is 30089 in our experiment.
+
+7. What is scaling? What are replicas?
+
+Scaling means increasing or decreasing the number of running application instances. Replicas are identical copies of pods; in this experiment, we change their count from 3 to 5 and then to 2.
+
+8. What is self-healing? What happens when we delete a pod?
+
+Self-healing is Kubernetes' ability to automatically recover from failures. When we delete a pod managed by a Deployment, Kubernetes creates a replacement to maintain the desired replica count.
+
+9. What are YAML files, and why do we use deployment.yml and service.yml?
+
+YAML is a human-readable configuration format. deployment.yml defines the application, image and replicas, while service.yml defines how the application can be accessed.
+
+10. What is kubectl? What are its important commands?
+
+kubectl is a command-line tool used to communicate with and manage Kubernetes clusters.
+Command	Purpose
+kubectl apply	Creates or updates resources.
+kubectl get pods	Displays running and other existing pods.
+kubectl get deployments	Displays deployments.
+kubectl get services	Displays services.
+kubectl scale	Changes the replica count.
+kubectl delete pod	Deletes a pod.
+kubectl get endpoints	Displays service backend endpoints.
+Experiment workflow:
+User / Web Browser
+Kubernetes Service
+NodePort: 30089
+Pod 1
+Web application
+Pod 2
+Web application
+Pod 3
+Web application
+Deployment maintains the required number of replicas.
+Experiment 6: Selenium
+Automated Web Application Testing Using Selenium
+
+In this experiment, we automate the login process of the college ION ERP website using Java, Maven and Selenium. 6-SELENIUM.txt
+
+
+1. What is Selenium?
+
+Selenium is an open-source automation testing tool used to test web applications. It automatically performs browser actions such as entering text, clicking buttons and checking results.
+
+2. What is the aim of this experiment?
+
+The aim is to automate the login process of the ION ERP website and validate the result by comparing the actual webpage title with the expected title.
+
+3. What is automation testing? How is it different from manual testing?
+
+Automation testing uses scripts and tools to execute test cases automatically. Manual testing requires a person to perform and verify every action individually.
+
+4. What is Selenium WebDriver?
+
+Selenium WebDriver is an interface that allows programs to control web browsers. It can open websites, locate elements, enter information and perform browser actions.
+
+5. What is ChromeDriver?
+
+ChromeDriver is a browser-specific driver that allows Selenium WebDriver to communicate with and control Google Chrome.
+
+6. What is Maven? What is pom.xml?
+
+Maven is a Java project build and dependency management tool. pom.xml stands for Project Object Model and contains project configuration and required dependencies.
+
+7. What are locators in Selenium?
+
+Locators are used to identify elements on a webpage. Common locators include ID, Name, XPath, CSS Selector, Class Name and Tag Name.
+
+8. What is XPath? How is it different from ID?
+
+XPath is used to locate elements based on their structure or attributes in an HTML document. ID identifies an element using its ID attribute, while XPath supports more complex searches.
+
+9. What are waits in Selenium?
+
+Waits allow Selenium to handle elements that take time to load. Implicit wait applies globally, explicit wait waits for a specific condition, and Thread.sleep() pauses execution for a fixed duration.
+
+10. What is an assertion? How do we determine PASS or FAIL?
+
+An assertion checks whether the actual result matches the expected result. In this experiment, the test passes if the webpage title matches IONERP; otherwise, it fails.
+
+Important: Matching the webpage title alone does not necessarily prove that login was successful. A stronger test would also verify a dashboard element or another login-specific result.
+
+Experiment workflow:
+Java Selenium Program
+WebDriver / ChromeDriver
+Open ION ERP Website
+Enter Credentials & Click Login
+Compare Expected & Actual Title
+PASS
+FAIL
+Experiment 7: Webhook Pipeline
+Continuous Integration Using Jenkins and GitHub Webhooks
+
+In this experiment, we connect GitHub with Jenkins to automatically build, test and run a Java application whenever relevant code changes are pushed. 7-webhook pipeline.txt
+
+
+1. What is DevOps?
+
+DevOps is a combination of Development and Operations. It focuses on collaboration and automation to develop, test and deliver software faster and more reliably.
+
+2. What is the aim of this experiment?
+
+The aim is to automate the building, testing and execution of a Java application using Jenkins whenever code changes are pushed to GitHub.
+
+3. What is Jenkins?
+
+Jenkins is an open-source automation server used to automate software development activities such as building, testing and deploying applications.
+
+4. What is Continuous Integration (CI)?
+
+Continuous Integration is a practice where developers frequently integrate code changes into a shared repository. Each change is automatically built and tested to detect errors early.
+
+5. What is a webhook?
+
+A webhook is an automatic HTTP notification sent from one application to another when a specific event occurs. GitHub uses it to notify Jenkins when code changes are pushed.
+
+6. What is the difference between polling and a webhook?
+
+Polling repeatedly checks whether new changes are available. A webhook sends a notification immediately when an event occurs, reducing unnecessary repeated checks.
+
+7. What is GitHub? What is a commit?
+
+GitHub is an online platform used to store, manage and share source code using Git. A commit is a recorded snapshot of changes made to files in a repository.
+
+8. What is Pinggy, and why are we using it?
+
+Pinggy is a tunneling service that provides a publicly accessible URL for a locally running application. It allows GitHub to send webhook notifications to Jenkins running on our computer.
+
+9. What is a Jenkinsfile? What is SCM?
+
+A Jenkinsfile defines the stages and steps of a Jenkins pipeline. SCM stands for Source Code Management, and Jenkins uses Git SCM to retrieve files from GitHub.
+
+10. What are the stages involved in this webhook pipeline?
+Stage	Purpose
+Checkout	Retrieves source code from GitHub.
+Build	Compiles the Java application.
+Test	Executes automated test cases.
+Run Application	Executes the Java application.
+If a stage fails, the pipeline normally stops and reports failure.
+
+Experiment workflow:
+ GitHub Code Push
+GitHub Webhook
+Pinggy Public Tunnel
+Jenkins Pipeline Triggered
+Checkout
+Build
+Test
+Run
+Experiment 8: Postman
+REST API Testing Using Postman and Docker
+
+I have prioritized the viva questions explicitly mentioned on page 7 of your faculty's Postman guide, along with the fundamental API concepts. DevOps-Lab-Postman-Docker-Guide.pdf
+
+
+1. What is an API? What is a REST API?
+
+API stands for Application Programming Interface, which allows different software applications to communicate. REST API is an API designed using REST principles, commonly communicating through HTTP methods.
+
+2. What is Postman? What is the aim of this experiment?
+
+Postman is a tool used to send, test and validate API requests. The aim is to perform CRUD operations on a REST API and verify the responses using automated test cases.
+
+3. What are CRUD operations and HTTP methods?
+
+CRUD stands for Create, Read, Update and Delete. These operations are performed using the following HTTP methods:
+HTTP Method	Operation	Purpose
+POST	Create	Creates new data.
+GET	Read	Retrieves existing data.
+PUT	Update	Replaces an existing resource.
+DELETE	Delete	Removes existing data.
+4. What is JSON? What is an API endpoint?
+
+JSON stands for JavaScript Object Notation and is a lightweight data exchange format. An endpoint is a specific API address used to access a resource, such as http://localhost:4000/posts.
+
+5. What are HTTP status codes? Why does POST return 201 while PUT returns 200?
+
+HTTP status codes indicate the result of a request. POST returns 201 because a new resource is created, whereas PUT returns 200 in this experiment because an existing resource is successfully updated.
+Status code	Meaning
+200	OK
+201	Created
+400	Bad Request
+401	Unauthorized
+404	Not Found
+500	Internal Server Error
+6. What is the difference between PUT and PATCH?
+
+PUT generally replaces the entire resource with the provided representation. PATCH modifies only selected fields of an existing resource.
+
+7. What is idempotency? Which HTTP methods are idempotent?
+
+Idempotency means repeating the same request has the same intended effect on the server. GET, PUT and DELETE are idempotent, whereas POST is generally not because it can create multiple resources.
+
+8. Why does the final GET request return 404? What is negative testing?
+
+The final GET returns 404 because the requested post has already been deleted. Negative testing verifies whether an application correctly handles invalid requests or unexpected situations.
+
+9. What are pm.test and pm.expect in Postman?
+
+pm.test defines and executes a test case. pm.expect compares actual values with expected values to validate the API response.
+
+10. Why are we using Docker and port mapping in this experiment?
+
+Docker provides a ready-to-run JSON API without installing its dependencies separately. Port mapping 4000:3000 connects the computer's port 4000 to the container's port 3000; recreating this container resets its data.
+
+Experiment workflow:
+Postman
+API Client
+HTTP RequestJSON Response
+Docker
+JSON Server
+POST
+/posts
+Create
+201 Created
+GET
+/posts
+Read all
+200 OK
+GET
+/posts/2
+Read one
+200 OK
+PUT
+/posts/2
+Update
+200 OK
+DELETE
+/posts/2
+Delete
+200 OK
+GET
+/posts/2
+Negative test
+404 Not Found
+Experiment 10: Jenkins Pipelines
+Automated Application Build and Docker Image Publishing
+
+In this experiment, we use Jenkins to retrieve a Python application from GitHub, build a Docker image, tag it and push it to a local Docker registry. 10-JENKINS PIPELINES.txt
+
+
+1. What is a Jenkins pipeline?
+
+A Jenkins pipeline is a sequence of automated stages used to perform software development tasks such as building, testing, packaging and delivering applications.
+
+2. What is the aim of this experiment?
+
+The aim is to automate the application delivery process using Jenkins by retrieving source code, building a Docker image and pushing it to a Docker registry.
+
+3. What is CI/CD?
+
+CI stands for Continuous Integration, which automatically integrates, builds and tests code. CD stands for Continuous Delivery or Continuous Deployment, which prepares or automatically releases software.
+
+4. What are the types of Jenkins pipelines?
+
+There are two main types: Declarative Pipeline and Scripted Pipeline. Declarative pipelines use a structured, simpler syntax, whereas scripted pipelines provide greater flexibility using Groovy.
+
+5. What are agent, stage and steps in Jenkins?
+
+An agent specifies where the pipeline executes. A stage represents a major task, such as building or testing, while steps are the individual actions performed within a stage.
+
+6. What is a Dockerfile?
+
+A Dockerfile is a text file containing instructions to build a Docker image. It specifies the base image, working directory, application files and startup command.
+
+7. What is a Docker registry? Why do we use localhost:5000?
+
+A Docker registry is a storage and distribution system for Docker images. localhost:5000 represents the address of the local Docker registry used in this experiment.
+
+8. What is Docker image tagging? Why do we use BUILD_NUMBER?
+
+Tagging assigns a version identifier to a Docker image. Jenkins' BUILD_NUMBER provides a distinct tag for each pipeline build, making image versions easier to identify.
+
+9. What is the difference between docker build, docker push and docker pull?
+
+docker build creates an image from a Dockerfile. docker push uploads an image to a registry, while docker pull downloads an image from a registry.
+
+10. What are the stages of this Jenkins pipeline?
+Stage	Purpose
+Checkout Code	Retrieves application files from GitHub.
+Application Build & Test	Intended to build and test the Python application.
+Build & Tag Docker Image	Packages and versions the application.
+Push Image to Registry	Uploads the image to the local registry.
+Experiment workflow:
+ GitHub Repository
+app.py, Dockerfile, Jenkinsfile
+Jenkins Pipeline
+Checkout Source Code
+Application Build & Test Stage
+Build & Tag Docker Image
+Local Docker Registry
+localhost:5000
+Important: Your supplied Jenkinsfile's Build & Test stage only invokes the Python interpreter without specifying an application or test file. Therefore, it does not actually implement application testing as written. Also, pushing the image to a registry is not the same as deploying the application.
+Final Quick Revision
+If you have very little time before your viva, memorize this table first. It helps you distinguish the purpose of every tool without mixing up six different experiments in front of the examiner.
+Tool / Concept	Main purpose
+DevOps	Development and operations automation
+Terraform	Infrastructure automation
+IaC	Managing infrastructure using configuration files
+Docker	Application containerization
+Kubernetes	Container orchestration
+Nginx	Web server
+Pod	Smallest Kubernetes deployable unit
+Scaling	Increasing or decreasing application instances
+Self-healing	Automatic recovery from failures
+Selenium	Automated browser testing
+WebDriver	Controlling web browsers
+Maven	Java build and dependency management
+Jenkins	Software development automation
+Git	Version control
+GitHub	Source code hosting
+Webhook	Event-based automatic notification
+Pinggy	Exposing local services through a public tunnel
+Postman	API testing
+REST API	Communication between applications
+JSON	Data exchange format
+CRUD	Create, Read, Update, Delete
+CI/CD	Continuous integration and delivery/deployment
+Docker Registry	Docker image storage and distribution
+Jenkinsfile	Pipeline configuration
+Dockerfile	Docker image-building instructions
+Remember the main aim of each experiment
+4
+Terraform
+
+Automatically create and manage infrastructure.
+5
+Kubernetes
+
+Manage, scale and recover containerized applications.
+6
+Selenium
+
+Automatically test web applications.
+7
+Webhook Pipeline
+
+Automatically trigger Jenkins when GitHub code changes.
+8
+Postman
+
+Test APIs and validate HTTP responses.
+10
+Jenkins Pipeline
+
+Automate application packaging and image publishing.
+Small corrections in your uploaded lab instructions: Your Postman text file mentions HTTPS and SonarQube, but the detailed faculty guide describes HTTP-based REST API testing, so I followed that guide. Your Kubernetes configuration is consistent with the Nginx alternative running on port 80; the default Tomcat alternative would require port adjustments.
+
+The 60 questions above are selected based on your actual experiments and the most relevant foundational concepts, rather than unrelated advanced DevOps theory.
