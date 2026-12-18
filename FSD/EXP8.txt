@@ -1,0 +1,66 @@
+FSD – Experiment 8
+
+1. npm install express mongoose bcrypt
+
+2. Create project structure:
+   app.js (already exists) – Code 1
+   models
+       └── User.js – Code 2
+   routes (already exists)
+       └── auth.js – Code 3
+
+3. Paste all three respective codes.
+
+4. node app.js
+
+5. Open MongoDB Compass and Postman.
+IN MONGODB
+(delete all old connections and create a new connection and keep some name for it)
+refresh 
+you'll get AuthDB->click on it->tap on users->refresh->output
+
+7. Postman:
+
+   Test Case 1: Registration
+   POST → http://localhost:3000/auth/register
+   Body → raw → JSON
+
+   {
+       "username": "student1",
+       "password": "12345"
+   }
+
+user registered successfully
+   Click SEND.
+
+   Test Case 2: Login
+   POST → http://localhost:3000/auth/login
+   Body → raw → JSON
+
+   {
+       "username": "student1",
+       "password": "12345"
+   }
+login successful
+
+   Click SEND.
+
+   Test Case 3: Invalid Password
+
+   POST → http://localhost:3000/auth/login
+   Type wrong password → SEND.
+
+   Test Case 4: Duplicate Registration
+
+   POST → http://localhost:3000/auth/register
+   Type same username and password → SEND.
+   Output: "Username already exists"
+
+8. MongoDB Verification:
+   • Refresh the connection.
+   • Click on AuthDB.
+   • Open users collection.
+   • Refresh to view the output (hashed password).
+
+Note: Delete existing test records before repeating
+registration with the same username.

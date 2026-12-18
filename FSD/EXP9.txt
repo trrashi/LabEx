@@ -1,0 +1,246 @@
+EXP 9
+npm init -y
+
+npm install express passport passport-local express-session bcrypt mongoose
+
+models->
+User.js
+
+
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    username: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: {
+        type: String,
+        required: true
+    }
+});
+
+module.exports = mongoose.model('User', userSchema);
+
+
+app.js
+
+
+const express = require('express');
+const mongoose = require('mongoose');
+const passport = require('passport');
+const LocalStrategy = require('passport-local').Strategy;
+const session = require('express-session');
+const bcrypt = require('bcrypt');
+const User = require('./models/User');
+
+const app = express();
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+
+// Session configuration
+app.use(session({
+    secret: 'collegeSecret123',
+    resave: false,
+    saveUninitialized: false
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Passport Local Strategy
+passport.use(new LocalStrategy(
+    async (username, password, done) => {
+        try {
+            const user = await User.findOne({ username });
+
+            if (!user) {
+                return done(null, false);
+            }
+
+            const valid = await bcrypt.compare(
+                password, user.password
+            );
+
+            if (!valid) {
+                return done(null, false);
+            }
+
+            return done(null, user);
+
+        } catch (err) {
+            return done(err);
+        }
+    }
+));
+
+// Serialization
+passport.serializeUser((user, done) => {
+    done(null, user.id);
+});
+
+// Deserialization
+passport.deserializeUser(async (id, done) => {
+    try {
+        const user = await User.findById(id);
+        done(null, user || false);
+    } catch (err) {
+        done(err);
+    }
+});
+
+// Registration API
+app.post('/register', async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        if (!username || !password) {
+            return res.status(400).json({
+                message: 'Username and password are required'
+            });
+        }
+
+        const existingUser = await User.findOne({ username });
+
+        if (existingUser) {
+            return res.status(409).json({
+                message: 'Username already exists'
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = new User({
+            username,
+            password: hashedPassword
+        });
+
+        await newUser.save();
+
+        res.status(201).json({
+            message: 'User registered successfully'
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: 'Registration failed'
+        });
+    }
+});
+
+// Login API
+app.post('/login', (req, res, next) => {
+
+    passport.authenticate('local', (err, user) => {
+
+        if (err) {
+            return next(err);
+        }
+
+        if (!user) {
+            return res.status(401).json({
+                status: 'Unauthorized'
+            });
+        }
+
+        req.logIn(user, (err) => {
+            if (err) {
+                return next(err);
+            }
+
+            res.json({
+                message: 'Login successful',
+                username: req.user.username
+            });
+        });
+
+    })(req, res, next);
+});
+
+// Protected Home Route
+app.get('/home', (req, res) => {
+
+    if (req.isAuthenticated()) {
+        return res.json({
+            message: 'Welcome to Home Page',
+            username: req.user.username
+        });
+    }
+
+    res.status(401).json({
+        message: 'Unauthorized. Please login first.'
+    });
+});
+
+// Logout API
+app.post('/logout', (req, res, next) => {
+
+    req.logout(err => {
+
+        if (err) {
+            return next(err);
+        }
+
+        res.json({
+            message: 'Logout successful'
+        });
+    });
+});
+
+// Connect MongoDB and start server
+mongoose.connect('mongodb://127.0.0.1:27017/PassportDB')
+    .then(() => {
+        console.log('MongoDB Connected');
+
+        app.listen(3001, () => {
+            console.log('Server running on port 3001');
+        });
+    })
+    .catch(err => console.log(err));
+
+module.exports = app;
+
+
+open mongo db
+create a connection
+
+in terminal-node app.js
+
+open postman
+
+
+in POST-body-raw-json
+
+http://localhost:3001/register
+{
+    "username": "student1",
+    "password": "123456"
+}
+send
+
+
+return to MongoDB-PassportDB will be created-tap on it-open users folder-refresh-u will see the user with hashed password
+postman-http://localhost:3001/login
+send-login successful
+login with wrong password-status unauthorised
+change it back to og password
+login successful
+in postman
+GET-http://localhost:3001/home
+Body-none (msg-welcome to home page)
+
+
+http://localhost:3001/logout
+POST-body-none-send
+
+http://localhost:3001/home
+GET-body-none-send(msg-Unauthorized,please login first)
+
+
+
+
+
+
+
